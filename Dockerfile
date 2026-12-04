@@ -9,7 +9,7 @@ WORKDIR /app
 RUN groupadd --system app && \
     useradd --system --gid app app
 
-RUN mkdir -p /data && chown app:app /data
+RUN mkdir -p /data/staticfiles && chown app:app /data/staticfiles
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -17,6 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=app:app . .
 
 RUN chown -R app:app /app
+
+RUN python manage.py collectstatic --noinput
 
 USER app
 
